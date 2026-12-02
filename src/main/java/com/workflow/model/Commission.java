@@ -42,4 +42,4 @@ public class Commission {
     
     public boolean isDepositVerified() { return depositVerified; }
     public void setDepositVerified(boolean depositVerified) { this.depositVerified = depositVerified; }
-}
+} 
