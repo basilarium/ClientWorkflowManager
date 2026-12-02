@@ -1,4 +1,4 @@
-package com.example.workflow.model;
+package com.workflow.model;
 
 import jakarta.validation.constraints.*;
 import java.time.LocalDate;
@@ -7,15 +7,23 @@ public class Commission {
 
     private Long id;
 
+    @NotBlank(message = "Client name is required")
     private String clientName;
 
+    @NotBlank(message = "Description cannot be empty")
     private String artDescription;
 
+    
+    @NotNull(message = "Price is required")
     private Double price;
 
+    @Future(message = "Due date must be in the future")
     private LocalDate dueDate;
 
     private String currentStage = "Idea"; 
+    private boolean depositVerified = false;
+
+    private String currentStage = "Ready"; // default stage when a new commission is created
     private boolean depositVerified = false;
 
     // constructor
