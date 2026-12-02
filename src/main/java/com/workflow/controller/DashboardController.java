@@ -10,26 +10,27 @@ import org.springframework.web.bind.annotation.PostMapping;
 @Controller
 public class DashboardController {
 
+    private final List<Commission> commissionList = new ArrayList<>(); // temporary acting as a database
 
-    // MAIN DASHBOARD VIEW !
+    // MAIN DASHBOARD VIEW
     @GetMapping("/")
     public String viewDashboard(Model model) {
-        // add list of commissions to model
-        return "";
+        model.addAttribute("commissions", commissionList); 
+        return "dashboard";
     }
 
     // COMMISSION ORDER FORM
     @GetMapping("/commissions/new")
     public String showOrderForm(Model model) {
-        // add blank commission object to model
+        model.addAttribute("commission", new Commission());
         return "";
     }
 
     // FORM SUBMISSION HANDLER
     @PostMapping("/commissions")
     public String createCommission(@ModelAttribute("commission") Commission commission){
-        // save commission and redirect
-        return "";
+        commissionList.add(commission);
+        return "redirect:/";
 
     }
 }
