@@ -6,6 +6,11 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import jakarta.validation.Valid;
+import org.springframework.validation.BindingResult;
+
+import java.util.List;
+import java.util.ArrayList;
 
 @Controller
 public class DashboardController {
@@ -28,7 +33,12 @@ public class DashboardController {
 
     // FORM SUBMISSION HANDLER
     @PostMapping("/commissions")
-    public String createCommission(@ModelAttribute("commission") Commission commission){
+    public String createCommission(@Valid @ModelAttribute("commission") Commission commission, 
+                                   BindingResult bindingResult, Model model) {
+        // If validation fails, reload the form
+        if (bindingResult.hasErrors()) {
+            return "order-form";
+        }
         commissionList.add(commission);
         return "redirect:/";
 
