@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Client Workflow Dashboard</title>
+</head>
+<body>
+    <h1>Client Workflow Manager</h1>
+    <p>This is a simple dashboard for managing client workflows.</p>
+    <a href="/commissions/new">+ New Commission Order</a> // Links to open the commission form
+    
+    // TABLE STRUCTURE
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Client Name</th>
+                <th>Art Description</th>
+                <th>Price</th>
+                <th>Due Date</th>
+                <th>Stage</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            // LOOPS THROUGH EACH COMMISSION IN JAVA BACKEND LIST
+            <tr th:each="commission : ${commissions}">
+                <td th:text="${commission.clientName}">Client Name</td>
+                <td th:text="${commission.artDescription}">Description</td>
+                <td th:text="${commission.price}">Price</td>
+                <td th:text="${commission.dueDate}">Due Date</td>
+                <td th:text="${commission.currentStage}">Stage</td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

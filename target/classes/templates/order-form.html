@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>New Commission Order</title>
+</head>
+<body>
+    <h1>Create New Commission</h1>
+    
+    <form action="#" th:action="@{/commissions}" th:object="${commission}" method="post">
+        <div>
+            <label>Client Name:</label>
+            <input type="text" th:field="*{clientName}" />
+        </div>
+        <div>
+            <label>Art Description:</label>
+            <input type="text" th:field="*{artDescription}" />
+        </div>
+        <div>
+            <label>Price:</label>
+            <input type="number" step="0.01" th:field="*{price}" />
+        </div>
+        <div>
+            <label>Due Date:</label>
+            <input type="date" th:field="*{dueDate}" />
+        </div>
+</body>
+</html>
