@@ -20,9 +20,6 @@ public class Commission {
     @Future(message = "Due date must be in the future")
     private LocalDate dueDate;
 
-    private String currentStage = "Idea"; 
-    private boolean depositVerified = false;
-
     private String currentStage = "Ready"; // default stage when a new commission is created
     private boolean depositVerified = false;
 
