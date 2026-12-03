@@ -28,7 +28,7 @@ public class DashboardController {
     @GetMapping("/commissions/new")
     public String showOrderForm(Model model) {
         model.addAttribute("commission", new Commission());
-        return "";
+        return "order-form";
     }
 
     // FORM SUBMISSION HANDLER
@@ -39,6 +39,7 @@ public class DashboardController {
         if (bindingResult.hasErrors()) {
             return "order-form";
         }
+        // otherwise, add to list and redirect to dashboard
         commissionList.add(commission);
         return "redirect:/";
 

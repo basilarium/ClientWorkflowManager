@@ -7,9 +7,9 @@
 <body>
     <h1>Client Workflow Manager</h1>
     <p>This is a simple dashboard for managing client workflows.</p>
-    <a href="/commissions/new">+ New Commission Order</a> // Links to open the commission form
+    <a href="/commissions/new">+ New Commission Order</a> <!-- Links to open the commission form -->
     
-    // TABLE STRUCTURE
+    <!-- TABLE STRUCTURE -->
     <table border="1">
         <thead>
             <tr>
@@ -22,7 +22,7 @@
         </thead>
         <tbody>
 
-            // LOOPS THROUGH EACH COMMISSION IN JAVA BACKEND LIST
+            <!-- LOOPS THROUGH EACH COMMISSION IN JAVA BACKEND LIST -->
             <tr th:each="commission : ${commissions}">
                 <td th:text="${commission.clientName}">Client Name</td>
                 <td th:text="${commission.artDescription}">Description</td>
