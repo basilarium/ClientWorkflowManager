@@ -78,3 +78,16 @@ button:hover, a:hover {
 
 /* boxes on the order form */
 form div {
+    background: var(--cream);
+    color: var(--text);
+    width: 90%;
+    max-width: 400px;
+    margin: 10px auto;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+form div span {
+    display: block;
+    color: var(--rust);
+}
