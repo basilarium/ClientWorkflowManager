@@ -14,7 +14,6 @@ public class Commission {
     private String artDescription;
 
     
-    @NotNull(message = "Price is required")
     @Positive(message = "Price must be greater than zero")
     private Double price;
 
