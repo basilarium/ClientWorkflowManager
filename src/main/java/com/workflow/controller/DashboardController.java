@@ -67,31 +67,32 @@ public class DashboardController {
 
     }
 
-    // PROVIDER - UPDATE COMMISSION
-        @PostMapping("/provider/commissions/{id}/update")
-    public String updateCommission(@PathVariable Long id,
-                                   @RequestParam(required = false) Double price,
-                                   @RequestParam Stage stage) {
+    // PROVIDER - UPDATE PRICE
+    @PostMapping("/price")
+    public String savePrice(@RequestParam("id") Long id, @RequestParam("price") Double price) {
         Commission c = findById(id);
-                if (c != null) {
-            if (price != null && price > 0) c.setPrice(price);
-            c.setCurrentStage(stage);
+        if (c != null) {
+            c.setPrice(price);
         }
         return "redirect:/provider";
     }
 
-    // PROVIDER - NEXT STAGE
-        @PostMapping("/provider/commissions/{id}/next")
-    public String nextStage(@PathVariable Long id) {
+    // PROVIDER - UPDATE STAGE
+    @PostMapping("/stage")
+    public String saveStage(@RequestParam("id") Long id, @RequestParam("stage") Stage stage) {
         Commission c = findById(id);
-        if (c != null) c.nextStage();
+        if (c != null) {
+            c.setCurrentStage(stage);
+        }
         return "redirect:/provider";
     }
 
     // HELPER METHOD - FIND COMMISSION BY ID
         private Commission findById(Long id) {
         for (Commission c : commissionList) {
-            if (c.getId().equals(id)) return c;
+            if (id.equals(c.getId())) {
+                return c;
+            }
         }
         return null;
     }
