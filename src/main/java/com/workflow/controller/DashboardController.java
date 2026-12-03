@@ -1,6 +1,7 @@
 package com.workflow.controller;
 
 import com.workflow.model.Commission;
+import com.workflow.model.Stage;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -8,6 +9,8 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import jakarta.validation.Valid;
 import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -16,12 +19,27 @@ import java.util.ArrayList;
 public class DashboardController {
 
     private final List<Commission> commissionList = new ArrayList<>(); // temporary acting as a database
+        private long nextId = 1; // gives each commission a unique number
 
-    // MAIN DASHBOARD VIEW
+    // MAIN - HOME PAGE
     @GetMapping("/")
-    public String viewDashboard(Model model) {
-        model.addAttribute("commissions", commissionList); 
-        return "dashboard";
+    public String home() {
+        return "home";
+    }
+
+    // CLIENT - DASHBOARD
+        @GetMapping("/client")
+    public String viewClient(Model model) {
+        model.addAttribute("commissions", commissionList);
+        return "client";
+    }
+
+    // PROVIDER - DASHBOARD
+        @GetMapping("/provider")
+    public String viewProvider(Model model) {
+        model.addAttribute("commissions", commissionList);
+        model.addAttribute("stages", Stage.values());
+        return "provider";
     }
 
     // COMMISSION ORDER FORM
@@ -39,9 +57,28 @@ public class DashboardController {
         if (bindingResult.hasErrors()) {
             return "order-form";
         }
-        // otherwise, add to list and redirect to dashboard
+        // otherwise, add to list, give ID, and redirect
+        commission.setId(nextId++);
+        commission.setPrice(null); // provider sets this 
+        commission.setCurrentStage(Stage.REQUESTED);
+        commission.setDepositVerified(false);
         commissionList.add(commission);
-        return "redirect:/";
+        return "redirect:/client";
 
+    }
+
+        @PostMapping("/provider/commissions/{id}/update")
+    public String updateCommission(@PathVariable Long id,
+                                   @RequestParam(required = false) Double price,
+                                   @RequestParam Stage stage) {
+        Commission c = findById(id);
+        return "redirect:/provider";
+    }
+
+        private Commission findById(Long id) {
+        for (Commission c : commissionList) {
+            if (c.getId().equals(id)) return c;
+        }
+        return null;
     }
 }
