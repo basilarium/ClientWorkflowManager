@@ -45,13 +45,6 @@ public class Commission {
     
     public Stage getCurrentStage() { return currentStage; }
     public void setCurrentStage(Stage currentStage) { this.currentStage = currentStage; }
-
-    public void nextStage() {
-        int next = currentStage.ordinal() + 1;
-        if (next < Stage.values().length) {   // stops at the last stage
-            currentStage = Stage.values()[next];
-        }
-    }
     
     public boolean isDepositVerified() { return depositVerified; }
     public void setDepositVerified(boolean depositVerified) { this.depositVerified = depositVerified; }

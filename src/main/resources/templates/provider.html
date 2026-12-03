@@ -15,11 +15,13 @@
                 <th>Client Name</th>
                 <th>Art Description</th>
                 <th>Due Date</th>
-                <th>Price and Stage</th>
+                <th>Price</th>
+                <th>Stage</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
-            <tr th:each="commission : ${commissions}">
+            <tr th:each="commission : ${commissions}" th:if="${!commission.archived}">
                 <td th:text="${commission.clientName}">Client Name</td>
                 <td th:text="${commission.artDescription}">Description</td>
                 <td th:text="${commission.dueDate}">Due Date</td>
@@ -30,7 +32,9 @@
                         <input type="number" name="price" min="1" th:value="${commission.price}" required>
                         <button type="submit">Save Price</button>
                     </form>
+                </td>   
 
+                <td>
                     <!-- save stage (dropdown) -->
                     <form th:action="@{/stage}" method="post">
                         <input type="hidden" name="id" th:value="${commission.id}">
@@ -41,11 +45,47 @@
                         <button type="submit">Save Stage</button>
                     </form>
                 </td>
-                <td>
-                    <!-- next stage -->
-                    <form th:action="@{/commissions/next}" method="post">
+
+                                <td>
+                    <!-- archive (for completed orders) -->
+                    <form th:if="${commission.currentStage.name() == 'CLIENT_APPROVAL'}"
+                          th:action="@{/archive}" method="post">
                         <input type="hidden" name="id" th:value="${commission.id}">
-                        <button type="submit">Next Stage</button>
+                        <button type="submit">Archive</button>
+                    </form>
+
+                    <!-- delete -->
+                    <form th:action="@{/delete}" method="post" onsubmit="return confirm('Delete this order?')">
+                        <input type="hidden" name="id" th:value="${commission.id}">
+                        <button type="submit">Cancel</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+        <!-- ARCHIVED ORDERS -->
+    <h2>Archive</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Client Name</th>
+                <th>Art Description</th>
+                <th>Due Date</th>
+                <th>Price</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="commission : ${commissions}" th:if="${commission.archived}">
+                <td th:text="${commission.clientName}">Client Name</td>
+                <td th:text="${commission.artDescription}">Description</td>
+                <td th:text="${commission.dueDate}">Due Date</td>
+                <td th:text="${commission.price}">Price</td>
+                <td>
+                    <form th:action="@{/delete}" method="post" onsubmit="return confirm('Delete this order?')">
+                        <input type="hidden" name="id" th:value="${commission.id}">
+                        <button type="submit">Delete</button>
                     </form>
                 </td>
             </tr>
