@@ -48,7 +48,7 @@
 
                                 <td>
                     <!-- archive (for completed orders) -->
-                    <form th:if="${commission.currentStage.name() == 'CLIENT_APPROVAL'}"
+                    <form th:if="${commission.currentStage.name() == 'COMPLETE' or commission.currentStage.name() == 'DENIED'}"
                           th:action="@{/archive}" method="post">
                         <input type="hidden" name="id" th:value="${commission.id}">
                         <button type="submit">Archive</button>
@@ -57,7 +57,7 @@
                     <!-- delete -->
                     <form th:action="@{/delete}" method="post" onsubmit="return confirm('Delete this order?')">
                         <input type="hidden" name="id" th:value="${commission.id}">
-                        <button type="submit">Cancel</button>
+                        <button type="submit">Delete</button>
                     </form>
                 </td>
             </tr>
@@ -73,6 +73,7 @@
                 <th>Art Description</th>
                 <th>Due Date</th>
                 <th>Price</th>
+                <th>Result</th>
                 <th>Actions</th>
             </tr>
         </thead>
