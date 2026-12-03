@@ -16,7 +16,6 @@
                 <th>Art Description</th>
                 <th>Due Date</th>
                 <th>Price and Stage</th>
-                <th>Advance</th>
             </tr>
         </thead>
         <tbody>
@@ -31,11 +30,20 @@
                         <input type="number" name="price" min="1" th:value="${commission.price}" required>
                         <button type="submit">Save Price</button>
                     </form>
-                </td>
 
+                    <!-- save stage (dropdown) -->
+                    <form th:action="@{/stage}" method="post">
+                        <input type="hidden" name="id" th:value="${commission.id}">
+                        <select name="stage">
+                        <option th:each="s : ${stages}" th:value="${s}" th:text="${s.label}"
+                            th:selected="${s == commission.currentStage}"></option>
+                        </select>
+                        <button type="submit">Save Stage</button>
+                    </form>
+                </td>
                 <td>
-                    <span th:text="${commission.currentStage}">Stage</span>
-                    <form th:action="@{/next}" method="post">
+                    <!-- next stage -->
+                    <form th:action="@{/commissions/next}" method="post">
                         <input type="hidden" name="id" th:value="${commission.id}">
                         <button type="submit">Next Stage</button>
                     </form>
