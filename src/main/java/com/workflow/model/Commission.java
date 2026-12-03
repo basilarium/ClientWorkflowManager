@@ -18,10 +18,11 @@ public class Commission {
     @Positive(message = "Price must be greater than zero")
     private Double price;
 
+    @NotNull(message = "Due date is required")
     @Future(message = "Due date must be in the future")
     private LocalDate dueDate;
 
-    private String currentStage = "Ready"; // default stage when a new commission is created
+    private Stage currentStage = Stage.REQUESTED;
     private boolean depositVerified = false;
 
     // constructor
@@ -45,6 +46,13 @@ public class Commission {
     
     public String getCurrentStage() { return currentStage; }
     public void setCurrentStage(String currentStage) { this.currentStage = currentStage; }
+
+    public void nextStage() {
+        int next = currentStage.ordinal() + 1;
+        if (next < Stage.values().length) {   // stops at the last stage
+            currentStage = Stage.values()[next];
+        }
+    }
     
     public boolean isDepositVerified() { return depositVerified; }
     public void setDepositVerified(boolean depositVerified) { this.depositVerified = depositVerified; }
