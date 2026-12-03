@@ -1,22 +1,22 @@
 :root {
-    --background: #780000;
-    --dark: #191E47;
-    --1: #FF8585;
-    --2: #3FBED4;
-    --3: #18C96E;
-    --text: #000000;
+    --background: #2f3b2f;
+    --dark: #56654a;
+    --cream: #dfcb98;
+    --gold: #d8b573;
+    --rust: #9a4f2c;
+    --text: #3f4a35;
 }
 
 body {
     background: var(--background);
-    color: var(--1);
-    font-family: "Comic Sans MS", "Comic Neue", sans-serif;
+    color: var(--cream);
+    font-family: Verdana, Geneva, sans-serif;
     text-align: center;
     padding: 20px;
 }
 
 h1, h2 {
-    background: var(--1);
+    background: var(--cream);
     color: var(--text);
     width: fit-content;
     margin: 15px auto;
@@ -26,8 +26,8 @@ h1, h2 {
 
 a {
     display: inline-block;
-    background: var(--3);
-    color: var(--text);
+    background: var(--gold);
+    color: var(--rust);
     font-weight: bold;
     text-decoration: none;
     padding: 8px 16px;
@@ -38,7 +38,7 @@ a {
 table {
     margin: 15px auto;
     border-spacing: 4px;
-    background: var(--dark);
+    background: var(--cream);
     color: var(--text);
     padding: 8px;
     border-radius: 12px;
@@ -50,11 +50,12 @@ th, td {
 }
 
 th {
-    background: var(--2);
+    background: var(--dark);
+    color: var(--cream);
 }
 
 td {
-    background: var(--1);
+    background: #ecdcae;
 }
 
 input, select, button {
@@ -67,7 +68,7 @@ input, select, button {
 
 button {
     background: var(--dark);
-    color: var(--2);
+    color: var(--cream);
     font-weight: bold;
     cursor: pointer;
 }
