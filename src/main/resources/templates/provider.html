@@ -24,10 +24,19 @@
                 <td th:text="${commission.clientName}">Client Name</td>
                 <td th:text="${commission.artDescription}">Description</td>
                 <td th:text="${commission.dueDate}">Due Date</td>
-                        <!-- TODO: ADD PRICE FUNCTIONALITY -->
 
                 <td>
-                    <form th:action="@{/provider/commissions/{id}/next(id=${commission.id})}" method="post">
+                    <form th:action="@{/price}" method="post">
+                        <input type="hidden" name="id" th:value="${commission.id}">
+                        <input type="number" name="price" min="1" th:value="${commission.price}" required>
+                        <button type="submit">Save Price</button>
+                    </form>
+                </td>
+
+                <td>
+                    <span th:text="${commission.currentStage}">Stage</span>
+                    <form th:action="@{/next}" method="post">
+                        <input type="hidden" name="id" th:value="${commission.id}">
                         <button type="submit">Next Stage</button>
                     </form>
                 </td>
