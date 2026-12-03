@@ -104,6 +104,10 @@ public class DashboardController {
         commissionList.remove(findById(id));
         return "redirect:/provider";
     }
+<<<<<<< HEAD
+=======
+
+>>>>>>> add-styling
     // HELPER METHOD - FIND COMMISSION BY ID
         private Commission findById(Long id) {
         for (Commission c : commissionList) {
