@@ -15,6 +15,7 @@ public class Commission {
 
     
     @NotNull(message = "Price is required")
+    @Positive(message = "Price must be greater than zero")
     private Double price;
 
     @Future(message = "Due date must be in the future")
