@@ -46,10 +46,24 @@ public class Commission {
     public Stage getCurrentStage() { return currentStage; }
     public void setCurrentStage(Stage currentStage) { this.currentStage = currentStage; }
 
+        private String currentStage = "Requested";
+
+    public String getCurrentStage() { return currentStage; }
+    public void setCurrentStage(String currentStage) { this.currentStage = currentStage; }
+
     public void nextStage() {
-        int next = currentStage.ordinal() + 1;
-        if (next < Stage.values().length) {   // stops at the last stage
-            currentStage = Stage.values()[next];
+        if (currentStage.equals("Requested")) {
+            currentStage = "Idea";
+        } else if (currentStage.equals("Idea")) {
+            currentStage = "Sketch";
+        } else if (currentStage.equals("Sketch")) {
+            currentStage = "Lineart";
+        } else if (currentStage.equals("Lineart")) {
+            currentStage = "Color";
+        } else if (currentStage.equals("Color")) {
+            currentStage = "Render";
+        } else if (currentStage.equals("Render")) {
+            currentStage = "Client Approval";
         }
     }
     
