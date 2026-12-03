@@ -1,0 +1,94 @@
+:root {
+    --background: #2f3b2f;
+    --dark: #56654a;
+    --cream: #dfcb98;
+    --gold: #d8b573;
+    --rust: #9a4f2c;
+    --text: #3f4a35;
+}
+
+body {
+    background: var(--background);
+    color: var(--cream);
+    font-family: Verdana, Geneva, sans-serif;
+    text-align: center;
+    padding: 20px;
+}
+
+h1, h2 {
+    background: var(--cream);
+    color: var(--text);
+    width: fit-content;
+    margin: 15px auto;
+    padding: 6px 18px;
+    border-radius: 8px;
+}
+
+a {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--rust);
+    font-weight: bold;
+    text-decoration: none;
+    padding: 8px 16px;
+    margin: 5px;
+    border-radius: 8px;
+}
+
+table {
+    margin: 15px auto;
+    border-spacing: 4px;
+    background: var(--cream);
+    color: var(--text);
+    padding: 8px;
+    border-radius: 12px;
+}
+
+th, td {
+    padding: 10px 14px;
+    border-radius: 6px;
+}
+
+th {
+    background: var(--dark);
+    color: var(--cream);
+}
+
+td {
+    background: #ecdcae;
+}
+
+input, select, button {
+    font-family: inherit;
+    padding: 6px 10px;
+    margin: 3px;
+    border: 2px solid var(--dark);
+    border-radius: 8px;
+}
+
+button {
+    background: var(--dark);
+    color: var(--cream);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover, a:hover {
+    filter: brightness(1.15);
+}
+
+/* boxes on the order form */
+form div {
+    background: var(--cream);
+    color: var(--text);
+    width: 90%;
+    max-width: 400px;
+    margin: 10px auto;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+form div span {
+    display: block;
+    color: var(--rust);
+}

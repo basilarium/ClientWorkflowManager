@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Client Dashboard</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <h1>My Orders</h1>
+    <p>This displays outgoing client orders.</p>
+    <a href="/commissions/new">+ New Commission Order</a>
+    
+    <!-- TABLE STRUCTURE -->
+    <table>
+        <thead>
+            <tr>
+                <th>Client Name</th>
+                <th>Art Description</th>
+                <th>Price</th>
+                <th>Due Date</th>
+                <th>Stage</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            <!-- LOOPS THROUGH EACH COMMISSION IN JAVA BACKEND LIST -->
+            <tr th:each="commission : ${commissions}">
+                <td th:text="${commission.clientName}">Client Name</td>
+                <td th:text="${commission.artDescription}">Description</td>
+                <td th:text="${commission.price}">Price</td>
+                <td th:text="${commission.dueDate}">Due Date</td>
+                <td th:text="${commission.currentStage}">Stage</td>
+            </tr>
+        </tbody>
+    </table>
+
+        <p><a href="/">HOME</a></p>
+</body>
+</html>

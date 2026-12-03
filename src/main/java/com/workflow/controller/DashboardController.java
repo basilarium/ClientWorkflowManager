@@ -62,6 +62,7 @@ public class DashboardController {
         commission.setPrice(null); // provider sets this 
         commission.setCurrentStage(Stage.REQUESTED);
         commission.setDepositVerified(false);
+        commission.setArchived(false);
         commissionList.add(commission);
         return "redirect:/client";
 
@@ -87,7 +88,8 @@ public class DashboardController {
         return "redirect:/provider";
     }
 
-        @PostMapping("/archive")
+        // PROVIDER - ARCHIVE
+    @PostMapping("/archive")
     public String archiveOrder(@RequestParam("id") Long id) {
         Commission c = findById(id);
         if (c != null) {
@@ -96,12 +98,12 @@ public class DashboardController {
         return "redirect:/provider";
     }
 
+        // PROVIDER - DELETE
     @PostMapping("/delete")
     public String deleteOrder(@RequestParam("id") Long id) {
         commissionList.remove(findById(id));
         return "redirect:/provider";
     }
-    
     // HELPER METHOD - FIND COMMISSION BY ID
         private Commission findById(Long id) {
         for (Commission c : commissionList) {
