@@ -87,6 +87,21 @@ public class DashboardController {
         return "redirect:/provider";
     }
 
+        @PostMapping("/archive")
+    public String archiveOrder(@RequestParam("id") Long id) {
+        Commission c = findById(id);
+        if (c != null) {
+            c.setArchived(true);
+        }
+        return "redirect:/provider";
+    }
+
+    @PostMapping("/delete")
+    public String deleteOrder(@RequestParam("id") Long id) {
+        commissionList.remove(findById(id));
+        return "redirect:/provider";
+    }
+    
     // HELPER METHOD - FIND COMMISSION BY ID
         private Commission findById(Long id) {
         for (Commission c : commissionList) {

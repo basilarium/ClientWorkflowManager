@@ -83,6 +83,7 @@
                 <td th:text="${commission.artDescription}">Description</td>
                 <td th:text="${commission.dueDate}">Due Date</td>
                 <td th:text="${commission.price}">Price</td>
+                <td th:text="${commission.currentStage.label}">Result</td>
                 <td>
                     <form th:action="@{/delete}" method="post" onsubmit="return confirm('Delete this order?')">
                         <input type="hidden" name="id" th:value="${commission.id}">

@@ -23,6 +23,7 @@ public class Commission {
 
     private Stage currentStage = Stage.REQUESTED;
     private boolean depositVerified = false;
+    private boolean archived = false;
 
     // constructor
     public Commission() {}
@@ -48,4 +49,7 @@ public class Commission {
     
     public boolean isDepositVerified() { return depositVerified; }
     public void setDepositVerified(boolean depositVerified) { this.depositVerified = depositVerified; }
+
+    public boolean isArchived() { return archived; }
+    public void setArchived(boolean archived) { this.archived = archived; }
 } 

@@ -1,8 +1,9 @@
 package com.workflow.model;
 
 public enum Stage {
-    REQUESTED("Requested"), SKETCH("Sketch"), LINEART("Lineart"),
-    COLOR("Color"), RENDER("Render"), CLIENT_APPROVAL("Client Approval");
+        REQUESTED("Requested"), SKETCH("Sketch"), LINEART("Lineart"),
+    COLOR("Color"), RENDER("Render"), CLIENT_APPROVAL("Client Approval"),
+    COMPLETE("Complete"), DENIED("Denied");
 
     private final String label;
 
