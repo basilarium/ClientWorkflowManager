@@ -44,8 +44,8 @@ public class Commission {
     public LocalDate getDueDate() { return dueDate; }
     public void setDueDate(LocalDate dueDate) { this.dueDate = dueDate; }
     
-    public String getCurrentStage() { return currentStage; }
-    public void setCurrentStage(String currentStage) { this.currentStage = currentStage; }
+    public Stage getCurrentStage() { return currentStage; }
+    public void setCurrentStage(Stage currentStage) { this.currentStage = currentStage; }
 
     public void nextStage() {
         int next = currentStage.ordinal() + 1;
