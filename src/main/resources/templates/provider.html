@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Provider Dashboard</title>
+</head>
+<body>
+    <h1>Provider Dashboard</h1>
+    <p>This displays received provider orders.</p>
+
+    <!-- TABLE STRUCTURE -->
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Client Name</th>
+                <th>Art Description</th>
+                <th>Due Date</th>
+                <th>Price and Stage</th>
+                <th>Advance</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="commission : ${commissions}">
+                <td th:text="${commission.clientName}">Client Name</td>
+                <td th:text="${commission.artDescription}">Description</td>
+                <td th:text="${commission.dueDate}">Due Date</td>
+                        <!-- TODO: ADD PRICE FUNCTIONALITY -->
+
+                <td>
+                    <form th:action="@{/provider/commissions/{id}/next(id=${commission.id})}" method="post">
+                        <button type="submit">Next Stage</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p><a href="/">Home</a></p>
+</body>
+</html>
